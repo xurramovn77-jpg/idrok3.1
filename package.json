@@ -9,6 +9,7 @@
     "lint": "node --check server.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "express": "^4.21.2"
   }
 }
