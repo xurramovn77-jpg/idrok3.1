@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz"><head><script>window.__idkVerifyPassword=async function(login,passwordHash){try{var r=await fetch("/actions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"auth.verify",args:{login:login,passwordHash:passwordHash}})});var j=await r.json();return !!(j&&j.data&&j.data.ok)}catch(e){return false}};</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>IDROK</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563EB'/%3E%3Cstop offset='1' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M26 18h12M32 18v28M26 46h12' stroke='white' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<html lang="uz"><head><script>window.__idkVerifyPassword=async function(login,passwordHash){try{var r=await fetch("/actions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"auth.verify",args:{login:login,passwordHash:passwordHash}})});var j=await r.json();return !!(j&&j.data&&j.data.ok)}catch(e){return false}};</script><script>(function(){var f=window.fetch;if(!f||f.__idk)return;var w=function(input,init){try{var u=typeof input==="string"?input:(input&&input.url)||"";if(/(^|\/)actions(\?|$)/.test(u)){var tok=null;try{tok=localStorage.getItem("idrok-device-session")}catch(e){}if(!tok&&window.__idkSessionAuth&&window.__idkSessionAuth.session_token)tok=window.__idkSessionAuth.session_token;if(tok){init=Object.assign({},init);var hd=new Headers(init.headers||{});hd.set("x-idrok-session",tok);init.headers=hd}}}catch(e){}return f.call(this,input,init)};w.__idk=1;window.fetch=w})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>IDROK</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563EB'/%3E%3Cstop offset='1' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M26 18h12M32 18v28M26 46h12' stroke='white' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -9023,7 +9023,7 @@ react/cjs/react-jsx-runtime.production.js:
   var TABS = [["dash", "📊 Umumiy"], ["style", "🎭 Style"], ["monitor", "🔭 Kuzatuv va tekshiruv"], ["decor", "✨ Bezaklar va interfeys"], ["users", "👥 Foydalanuvchilar"], ["stats", "📈 Statistika va eksport"], ["premium", "👑 Premium so‘rovlari"],
     ["courses", "📚 Kurslar"], ["chat", "💬 Chat nazorati"], ["texts", "✏ Sayt matnlari va narxlar"],
     ["home", "🏠 Bosh sahifa"], ["site", "🎛 E’lon va maxsus"],
-    ["data", "🗂 Ma’lumotlar"], ["backup", "💾 Zaxira"], ["audit", "📜 Amallar jurnali"]];
+    ["data", "🗂 Ma’lumotlar"], ["backup", "💾 Zaxira"], ["audit", "📜 Amallar jurnali"], ["security", "🛡 Xavfsizlik va tarix"]];
   var COURSES = [{"id": "html-css", "title": "HTML & CSS: Noldan sayt tuzilmasi", "category": "Frontend"}, {"id": "js", "title": "JavaScript chuqur: Mantiq va interaktivlik", "category": "Frontend"}, {"id": "python", "title": "Python asoslari: Dasturlash mantiqi", "category": "Python"}, {"id": "react", "title": "React: Zamonaviy saytlar", "category": "Frontend"}, {"id": "tailwind", "title": "Tailwind CSS: Tez va chiroyli dizayn", "category": "Frontend"}, {"id": "node", "title": "Node.js & Express: Backend", "category": "Backend"}, {"id": "git", "title": "Git & GitHub: Jamoada ishlash", "category": "Fullstack"}, {"id": "deploy", "title": "Domain, Hosting, SEO: Saytni nashr qilish", "category": "Fullstack"}, {"id": "ts-next", "title": "TypeScript & Next.js", "category": "Frontend"}, {"id": "sql-mongo", "title": "SQL & MongoDB", "category": "Backend"}, {"id": "rest-api", "title": "REST API", "category": "Backend"}, {"id": "backend-sec", "title": "Backend xavfsizlik", "category": "Backend"}, {"id": "nestjs", "title": "NestJS", "category": "Backend"}, {"id": "py-oop", "title": "Python OOP", "category": "Python"}, {"id": "django", "title": "Django", "category": "Python"}, {"id": "tg-bot", "title": "Telegram botlar", "category": "Python"}, {"id": "pandas", "title": "Pandas tahlil", "category": "Python"}, {"id": "flutter", "title": "Flutter", "category": "Mobil"}, {"id": "dart", "title": "Dart", "category": "Mobil"}, {"id": "rn", "title": "React Native", "category": "Mobil"}, {"id": "mobil-ui", "title": "Mobil UI/UX", "category": "Mobil"}, {"id": "market", "title": "Marketga chiqarish", "category": "Mobil"}, {"id": "docker", "title": "Docker", "category": "Fullstack"}, {"id": "speed", "title": "Saytni tezlashtirish", "category": "Fullstack"}, {"id": "freelance", "title": "Freelance & Portfolio", "category": "Fullstack"}, {"id": "feat-frontend", "title": "Frontend Mastery", "category": "Frontend"}, {"id": "feat-backend", "title": "Python Backend Pro", "category": "Backend"}, {"id": "feat-ai", "title": "AI va Ma'lumotlar", "category": "Sun'iy Intellekt"}, {"id": "feat-design", "title": "UI/UX Dizayn Tizimi", "category": "Dizayn"}, {"id": "feat-mobile", "title": "Mobile React Native", "category": "Mobile"}, {"id": "feat-devops", "title": "DevOps Asoslari", "category": "DevOps"}, {"id": "feat-biznes", "title": "No-Code va Avtomat", "category": "Biznes"}, {"id": "feat-career", "title": "Karyera Bootcamp", "category": "Karyera"}];
   var SITE_DEF = {heroLine1:"Dasturlashni o‘rgan,",heroLine2:"kelajagingni qur",heroSub:"Noldan boshlab, amaliyot bilan dasturlashni o‘rganasan.",coursesTitle:"Bugun nimani kodlaymiz?",premiumTitle:"Premium bilan tezroq o‘rgan",announcement:"",priceMonthly:"99 000 so‘m",priceYearly:"799 000 so‘m",priceQuarterly:"249 000 so‘m",perMonthly:"99 000 so‘m / oy",perYearly:"66 500 so‘m / oy",perQuarterly:"83 000 so‘m / oy",decorGlow:1,decorStars:true,decorFog:true,decorOrbs:true,cardRadius:18,animSpeed:1,animFloat:true,animGlow:true,animCrown:true,animCode:true,animGold:true,stickerScale:1,fontScale:1,letterSpacing:0,backdropBlur:14,borderWidth:1,borderOpacity:0.14,cardPadding:0,hoverLift:"normal",accentColor:"",smoothScroll:true,auraMode:"cosmos",bgDim:0,headingGradient:true,cardGlass:false,scrollBar:true};
   var UI_DEF = {toolbarEnabled:true,toolbarAutoClose:true,toolbarTop:true,toolbarHover:true,cardScale:1,cardGap:16,cardRadius:18,cardShadow:1,stickerVisible:true,pageSize:8,tooltipEnabled:true,buttonStyle:"primary"};
@@ -9321,7 +9321,7 @@ react/cjs/react-jsx-runtime.production.js:
     ["Asosiy", ["dash", "monitor", "stats"]],
     ["Dizayn va bezak", ["style", "decor", "home"]],
     ["Foydalanuvchilar va kontent", ["users", "premium", "courses", "chat"]],
-    ["Tizim", ["texts", "site", "data", "backup", "audit"]]
+    ["Tizim", ["security", "texts", "site", "data", "backup", "audit"]]
   ];
   var PANEL_THEMES = [
     ["cosmic", "Kosmos", "#60A5FA"],
@@ -9443,8 +9443,128 @@ react/cjs/react-jsx-runtime.production.js:
       texts: function (b) { return tabSettings(b, [{ col: "idrok_site_settings", key: "idrok-site-settings-v1", title: "Sayt matnlari, narxlar va bezak", help: "Bosh sahifa sarlavhalari, Premium narxlari va bezak/animatsiya sozlamalari. Har bir maydon alohida tahrirlanadi.", def: SITE_DEF }]); },
       ui: tabDecor,
       home: function (b) { return tabSettings(b, [{ col: "idrok_home_settings", key: "idrok-home-settings-v1", title: "Bosh sahifa stikerlari", help: "Stiker o‘lchami, suzish tezligi va joylashuvi.", def: HOME_DEF }, { col: "idrok_home_layout", key: "idrok-home-layout-v1", title: "Stiker va kartalar siljishi", help: "Har bir stiker/kartaning aniq o‘rni (dx, dy). Bo‘sh bo‘lsa — standart joylashuv.", def: {} }, { col: "idrok_stickers", key: "idrok-stickers-v1", title: "Stiker pozitsiyalari", help: "Sudrab qo‘yilgan stikerlar pozitsiyasi.", def: {} }]); },
-      data: tabData, site: tabSite, backup: tabBackup, audit: tabAudit }[S.tab];
+      data: tabData, site: tabSite, backup: tabBackup, audit: tabAudit, security: tabSecurity }[S.tab];
     Promise.resolve(fn(S.body)).catch(function (e) { S.body.replaceChildren(h("p", { class: "idk-err", text: "Xatolik: " + (e && e.message || e) })); });
+  }
+
+  /* ---------- tab: security, archive and permanent history (server-verified) ---------- */
+  async function tabSecurity(box) {
+    var who, ov;
+    try {
+      who = await api("admin.whoami", {});
+      ov = await api("admin.overview", {});
+    } catch (e) {
+      box.replaceChildren(h("h3", { text: "🛡 Xavfsizlik va tarix" }),
+        h("div", { class: "idk-card pad" }, h("p", { class: "idk-err", text: "Server admin huquqingizni tasdiqlamadi: " + e.message }),
+          h("p", { class: "idk-muted", text: "Hisobdan chiqib, qayta kiring — server faqat faol sessiya tokeni orqali adminni taniydi." })));
+      return;
+    }
+    var cols = ov.collections || [];
+    var tot = cols.reduce(function (a, c) { a.active += c.active; a.archived += c.archived; a.history += c.history; return a; }, { active: 0, archived: 0, history: 0 });
+    var fails = ov.failedLogins || [];
+    var blocked = fails.filter(function (f) { return f.blocked; }).length;
+
+    var archBox = h("div", { class: "idk-list" }, h("p", { class: "idk-muted", text: "Yuklanmoqda…" }));
+    var histBox = h("div", { class: "idk-list" });
+    var histCol = h("select", { class: "idk-in sm", "aria-label": "Tarix to‘plami" },
+      h("option", { value: "", text: "Barcha to‘plamlar" }),
+      cols.map(function (c) { return h("option", { value: c.collection, text: c.collection + " (" + c.history + ")" }); }));
+    var histId = h("input", { class: "idk-in sm grow", type: "search", placeholder: "Yozuv ID (ixtiyoriy)", "aria-label": "Yozuv ID" });
+
+    async function loadArchived() {
+      try {
+        var d = await api("admin.archived", { limit: 200 });
+        var rs = (d && d.records) || [];
+        if (!rs.length) { archBox.replaceChildren(h("p", { class: "idk-muted", text: "O‘chirilgan yozuvlar yo‘q — hamma ma’lumot joyida." })); return; }
+        archBox.replaceChildren.apply(archBox, rs.map(function (r) {
+          var v = r.value || {};
+          var label = v.login || v.name || v.title || v.text || v.message || r.id;
+          return h("div", { class: "idk-card pad", style: "margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap" },
+            h("div", { class: "idk-grow" },
+              h("b", { text: String(label).slice(0, 80) }),
+              h("div", { class: "idk-muted", style: "margin:2px 0 0", text: r.collection + " · o‘chirilgan: " + fmt(r.deleted_at) })),
+            h("button", { class: "idk-btn sm", type: "button", text: "Tarix", onclick: function () { histCol.value = r.collection; histId.value = r.id; loadHistory(); } }),
+            h("button", { class: "idk-btn sm pri", type: "button", text: "↺ Tiklash", onclick: async function () {
+              if (!(await ask("Bu yozuvni tiklaysizmi? (" + r.collection + ")", "Tiklash"))) return;
+              try {
+                var res = await api("admin.restore", { collection: r.collection, id: r.id });
+                if (!res || !res.ok) throw new Error("Yozuv topilmadi");
+                audit("record.restore", r.collection + "/" + r.id);
+                toast("Yozuv tiklandi ✓");
+                loadArchived(); refreshNavCounts();
+              } catch (e) { toast("Tiklanmadi: " + e.message, true); }
+            } }));
+        }));
+      } catch (e) { archBox.replaceChildren(h("p", { class: "idk-err", text: "Xatolik: " + e.message })); }
+    }
+
+    async function loadHistory() {
+      histBox.replaceChildren(h("p", { class: "idk-muted", text: "Yuklanmoqda…" }));
+      try {
+        var d = await api("admin.history", { collection: histCol.value || null, id: histId.value.trim() || null, limit: 150 });
+        var rs = (d && d.records) || [];
+        if (!rs.length) { histBox.replaceChildren(h("p", { class: "idk-muted", text: "Bu filtr bo‘yicha o‘zgarishlar tarixi yo‘q." })); return; }
+        histBox.replaceChildren(h("div", { class: "idk-tablewrap" }, h("table", { class: "idk-table" },
+          h("thead", {}, h("tr", {}, h("th", { text: "Vaqt" }), h("th", { text: "Amal" }), h("th", { text: "To‘plam / ID" }), h("th", { text: "Oldingi qiymat" }))),
+          h("tbody", {}, rs.map(function (r) {
+            var pre = h("pre", { style: "margin:0;max-height:140px;overflow:auto;white-space:pre-wrap;font-size:11.5px", text: pretty(r.value) });
+            return h("tr", {},
+              h("td", { text: fmt(r.recorded_at) }),
+              h("td", {}, h("span", { class: "idk-badges" }, h("i", { class: r.operation === "archive" ? "red" : "viol", text: r.operation === "archive" ? "o‘chirildi" : "tahrir" }))),
+              h("td", {}, h("div", { text: r.collection }), h("code", { style: "font-size:11px;color:#a5b4fc;word-break:break-all", text: r.id })),
+              h("td", {}, pre, h("button", { class: "idk-btn sm", type: "button", style: "margin-top:6px", text: "Nusxa", onclick: function () { copy(pretty(r.value)); } })));
+          })))));
+      } catch (e) { histBox.replaceChildren(h("p", { class: "idk-err", text: "Xatolik: " + e.message })); }
+    }
+
+    box.replaceChildren(
+      h("h3", { text: "🛡 Xavfsizlik va tarix" }),
+      h("p", { class: "idk-muted", text: "Bu bo‘lim server tomonida tekshiriladi: admin huquqi brauzerda emas, ma’lumotlar bazasidagi faol sessiya orqali tasdiqlanadi. Hech bir yozuv butunlay o‘chmaydi — o‘chirilganlar arxivda turadi va tiklanishi mumkin." }),
+      h("div", { class: "idk-stats" },
+        h("div", { class: "idk-stat" }, h("b", { text: "@" + who.login }), h("span", { text: who.isOwner ? "Ega · server tasdiqladi" : "Admin · server tasdiqladi" })),
+        h("div", { class: "idk-stat" }, h("b", { text: String(tot.active) }), h("span", { text: "Faol yozuvlar" })),
+        h("div", { class: "idk-stat" }, h("b", { text: String(tot.archived) }), h("span", { text: "Arxivdagi (tiklanadi)" })),
+        h("div", { class: "idk-stat" }, h("b", { text: String(tot.history) }), h("span", { text: "Tarixdagi o‘zgarishlar" })),
+        h("div", { class: "idk-stat" }, h("b", { class: blocked ? "idk-err" : null, text: String(blocked) }), h("span", { text: "Bloklangan kirish urinishlari" }))),
+
+      h("div", { class: "idk-card pad" },
+        h("h4", { text: "Himoya holati" }),
+        h("ul", { class: "idk-muted", style: "margin:0;padding-left:18px;line-height:1.8" },
+          h("li", { text: "Parollar serverda scrypt bilan xeshlanadi va hech qachon brauzerga qaytarilmaydi." }),
+          h("li", { text: "Admin sozlamalari, konsol va jurnalni faqat server tasdiqlagan admin o‘zgartira oladi." }),
+          h("li", { text: "Boshqa foydalanuvchilarning sessiya tokenlari ro‘yxatlardan yashiriladi." }),
+          h("li", { text: "8 ta xato urinishdan so‘ng login 15 daqiqaga bloklanadi." }),
+          h("li", { text: "Ma’lumotlar bazasi o‘chirishni taqiqlaydi; har bir tahrir tarixga yoziladi." }))),
+
+      h("div", { class: "idk-card pad" },
+        h("h4", { text: "Muvaffaqiyatsiz kirish urinishlari (oxirgi 15 daqiqa)" }),
+        fails.length ? h("div", { class: "idk-tablewrap" }, h("table", { class: "idk-table" },
+          h("thead", {}, h("tr", {}, h("th", { text: "Login" }), h("th", { text: "Urinishlar" }), h("th", { text: "Boshlangan" }), h("th", { text: "Holat" }))),
+          h("tbody", {}, fails.map(function (f) {
+            return h("tr", {}, h("td", { text: f.login }), h("td", { text: String(f.count) }), h("td", { text: fmt(f.since) }),
+              h("td", {}, h("span", { class: "idk-badges" }, h("i", { class: f.blocked ? "red" : "gold", text: f.blocked ? "bloklangan" : "kuzatuvda" }))));
+          })))) : h("p", { class: "idk-muted", text: "Shubhali urinishlar yo‘q." })),
+
+      h("div", { class: "idk-card pad" },
+        h("h4", { text: "To‘plamlar bo‘yicha ma’lumotlar bazasi" }),
+        h("div", { class: "idk-tablewrap" }, h("table", { class: "idk-table" },
+          h("thead", {}, h("tr", {}, h("th", { text: "To‘plam" }), h("th", { text: "Faol" }), h("th", { text: "Arxiv" }), h("th", { text: "Tarix" }), h("th", { text: "Oxirgi o‘zgarish" }))),
+          h("tbody", {}, cols.map(function (c) {
+            return h("tr", {}, h("td", { text: c.collection }), h("td", { text: String(c.active) }), h("td", { text: String(c.archived) }), h("td", { text: String(c.history) }), h("td", { text: fmt(c.last_change) }));
+          }))))),
+
+      h("div", { class: "idk-card pad" },
+        h("div", { class: "idk-row", style: "justify-content:space-between" }, h("h4", { style: "margin:0", text: "O‘chirilgan yozuvlar arxivi" }),
+          h("button", { class: "idk-btn sm", type: "button", text: "↻ Yangilash", onclick: loadArchived })),
+        archBox),
+
+      h("div", { class: "idk-card pad" },
+        h("h4", { text: "O‘zgarishlar tarixi" }),
+        h("div", { class: "idk-row wrap" }, histCol, histId, h("button", { class: "idk-btn sm pri", type: "button", text: "Ko‘rish", onclick: loadHistory })),
+        histBox));
+
+    loadArchived();
+    loadHistory();
   }
 
   /* ---------- tab: site styles (10 geometry/density styles) ---------- */

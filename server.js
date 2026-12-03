@@ -72,11 +72,95 @@ async function verifyLogin(req, login, secret) {
   return { ok: false };
 }
 
+const SUPER_ADMIN = "alpha";
+const ADMIN_WRITE_COLLECTIONS = new Set(["idrok_admin_data", "idrok_console", "idrok_audit"]);
+
+async function resolveRequester(req) {
+  const token = String(req.get("x-idrok-session") || "").trim();
+  if (!token) return { token: "", login: null, isAdmin: false };
+  const login = await db.findLoginBySessionToken(token);
+  if (!login) return { token, login: null, isAdmin: false };
+  const isAdmin = login === SUPER_ADMIN || (await db.isAssignedAdmin(login));
+  return { token, login, isAdmin };
+}
+
+function hideForeignSessionTokens(records, ownToken) {
+  return records.map((record) => {
+    const value = record.value || {};
+    if (!("session_token" in value) || (ownToken && value.session_token === ownToken)) return record;
+    const { session_token: _hidden, ...rest } = value;
+    return { ...record, value: rest };
+  });
+}
+
+function getFailedLoginSummary() {
+  const now = Date.now();
+  const entries = [];
+  for (const [key, entry] of failedLogins) {
+    if (now - entry.first > FAILED_LOGIN_WINDOW_MS) continue;
+    const login = key.slice(key.indexOf("|") + 1);
+    entries.push({ login, count: entry.count, since: new Date(entry.first).toISOString(), blocked: entry.count >= FAILED_LOGIN_LIMIT });
+  }
+  return entries.sort((a, b) => b.count - a.count).slice(0, 50);
+}
+
+async function handleAdminAction(action, args, requester, res) {
+  if (!requester.isAdmin) {
+    return res.status(403).json({ error: "Admin huquqi server tomonidan tasdiqlanmadi" });
+  }
+  if (action === "admin.whoami") {
+    return res.json({ data: { login: requester.login, isAdmin: true, isOwner: requester.login === SUPER_ADMIN } });
+  }
+  if (action === "admin.overview") {
+    const [collections, archived] = await Promise.all([db.collectionStats(), db.listArchived(1)]);
+    return res.json({
+      data: {
+        collections: collections.map((c) => ({ ...c, last_change: c.last_change ? new Date(c.last_change).toISOString() : null })),
+        failedLogins: getFailedLoginSummary(),
+        lastArchivedAt: archived[0] ? archived[0].deleted_at : null,
+        serverTime: new Date().toISOString(),
+      },
+    });
+  }
+  if (action === "admin.archived") {
+    const limit = Math.min(Math.max(Number(args.limit) || 100, 1), 500);
+    return res.json({ data: { records: await db.listArchived(limit) } });
+  }
+  if (action === "admin.restore") {
+    const collection = String(args.collection || "");
+    const id = String(args.id || "");
+    if (!collection || !id) return res.status(400).json({ error: "Missing collection or id" });
+    const restored = await db.restoreRecord(collection, id);
+    return res.json({ data: { ok: restored } });
+  }
+  if (action === "admin.history") {
+    const limit = Math.min(Math.max(Number(args.limit) || 100, 1), 500);
+    const records = await db.listHistory({
+      collection: args.collection ? String(args.collection) : null,
+      id: args.id ? String(args.id) : null,
+      limit,
+    });
+    return res.json({ data: { records } });
+  }
+  return res.status(400).json({ error: `Unsupported action: ${action}` });
+}
+
 app.post("/actions", async (req, res) => {
   const { action, args = {} } = req.body || {};
   const collection = String(args.collection || "default");
 
   try {
+    const requester = await resolveRequester(req);
+
+    if (typeof action === "string" && action.startsWith("admin.")) {
+      return await handleAdminAction(action, args, requester, res);
+    }
+
+    const isWrite = action === "records.create" || action === "records.replace" || action === "records.delete";
+    if (isWrite && ADMIN_WRITE_COLLECTIONS.has(collection) && !requester.isAdmin) {
+      return res.status(403).json({ error: "Bu ma'lumotni faqat admin o'zgartira oladi" });
+    }
+
     if (action === "auth.verify") {
       const result = await verifyLogin(req, args.login, args.passwordHash);
       if (result.throttled) {
@@ -86,8 +170,9 @@ app.post("/actions", async (req, res) => {
     }
 
     if (action === "records.list") {
-      const records = await db.listRecords(collection);
-      return res.json({ data: { records: records.map(redactRecord) } });
+      const records = (await db.listRecords(collection)).map(redactRecord);
+      const visible = collection === "idrok_session" ? hideForeignSessionTokens(records, requester.token) : records;
+      return res.json({ data: { records: visible } });
     }
 
     if (action === "records.create") {
