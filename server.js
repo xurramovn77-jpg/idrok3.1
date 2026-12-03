@@ -1,4 +1,5 @@
 const express = require("express");
+const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
@@ -8,9 +9,59 @@ const HOST = "0.0.0.0";
 
 app.use(express.json({ limit: "10mb" }));
 
-// In-memory store mocking the `POST /actions` records backend used by IDROK.html
+// Persistent JSON file store backing `POST /actions` across restarts
+const DATA_DIR = path.join(__dirname, "data");
+const STORE_FILE = path.join(DATA_DIR, "idrok-store.json");
 const collections = new Map();
 const idempotencyIndex = new Map();
+
+function loadStoreFromDisk() {
+  try {
+    if (!fs.existsSync(STORE_FILE)) return;
+    const raw = fs.readFileSync(STORE_FILE, "utf8");
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.collections && typeof parsed.collections === "object") {
+      for (const [colName, recs] of Object.entries(parsed.collections)) {
+        const colMap = new Map();
+        if (Array.isArray(recs)) {
+          for (const rec of recs) {
+            if (rec && rec.id) colMap.set(String(rec.id), rec);
+          }
+        }
+        collections.set(colName, colMap);
+      }
+    }
+    if (parsed && parsed.idempotencyIndex && typeof parsed.idempotencyIndex === "object") {
+      for (const [k, v] of Object.entries(parsed.idempotencyIndex)) {
+        idempotencyIndex.set(k, v);
+      }
+    }
+  } catch (err) {
+    console.error("Failed to load IDROK store from disk:", err && err.message ? err.message : err);
+  }
+}
+
+function saveStoreToDisk() {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const serialized = {
+      collections: {},
+      idempotencyIndex: Object.fromEntries(idempotencyIndex.entries()),
+      saved_at: new Date().toISOString(),
+    };
+    for (const [colName, colMap] of collections.entries()) {
+      serialized.collections[colName] = Array.from(colMap.values());
+    }
+    const tmpFile = `${STORE_FILE}.${process.pid}.tmp`;
+    fs.writeFileSync(tmpFile, JSON.stringify(serialized), "utf8");
+    fs.renameSync(tmpFile, STORE_FILE);
+  } catch (err) {
+    console.error("Failed to save IDROK store to disk:", err && err.message ? err.message : err);
+  }
+}
+
+loadStoreFromDisk();
 
 function getCollection(name) {
   const key = String(name || "default");
@@ -42,17 +93,21 @@ app.post("/actions", (req, res) => {
       }
 
       const now = new Date().toISOString();
-      const id = crypto.randomUUID ? crypto.randomUUID() : `rec-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      const requestedId = args.id ? String(args.id) : "";
+      const id = requestedId || (crypto.randomUUID ? crypto.randomUUID() : `rec-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+      const existingById = requestedId ? col.get(requestedId) : null;
       const record = {
         id,
         value: args.value ?? {},
-        created_at: now,
+        created_at: existingById ? existingById.created_at : (args.created_at || now),
         updated_at: now,
+        ...(args.idempotency_key ? { idempotency_key: args.idempotency_key } : {}),
       };
       col.set(id, record);
       if (idemKey) {
         idempotencyIndex.set(idemKey, id);
       }
+      saveStoreToDisk();
       return res.json({ data: record });
     }
 
@@ -69,15 +124,26 @@ app.post("/actions", (req, res) => {
         value: args.value ?? {},
         created_at: existing ? existing.created_at : now,
         updated_at: now,
+        ...(existing && existing.idempotency_key ? { idempotency_key: existing.idempotency_key } : {}),
       };
       col.set(id, record);
+      saveStoreToDisk();
       return res.json({ data: record });
     }
 
     if (action === "records.delete") {
-      const col = getCollection(args.collection);
+      const colName = String(args.collection || "default");
+      const col = getCollection(colName);
       const id = String(args.id || "");
-      col.delete(id);
+      const existed = col.delete(id);
+      if (existed) {
+        for (const [k, v] of idempotencyIndex.entries()) {
+          if (k.startsWith(`${colName}::`) && v === id) {
+            idempotencyIndex.delete(k);
+          }
+        }
+        saveStoreToDisk();
+      }
       return res.json({ data: { ok: true, id } });
     }
 
